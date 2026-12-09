@@ -1,0 +1,743 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>MSGN · Révisions Terminale STMG</title>
+<meta name="description" content="Révisions de MSGN pour la Terminale STMG : cours, cas BAC, QCM, vrai / faux et flashcards.">
+<meta name="theme-color" content="#e8731a">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="MSGN Révis">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" type="image/png" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<style>
+:root{
+  --ivoire:#fbf6ea; --sable:#f2e8d0; --bord:#e6dcc3; --encre:#23323a; --doux:#5c6b72;
+  --orange:#e8731a; --orange-cl:#fde6d0; --canard:#0e7c86; --canard-fonce:#0a5560; --canard-cl:#d9eef0;
+  --ok:#2f9e44; --ko:#d62828; --th:#0e7c86;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--ivoire);color:var(--encre);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;min-height:100vh;display:flex;flex-direction:column}
+#app{width:100%;max-width:640px;margin:0 auto;padding:0 12px 24px;flex:1}
+button{font:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+h1,h2,h3,h4,p{margin:0}
+.hidden{display:none!important}
+
+/* ---------- En-tête ---------- */
+.hero{background:var(--orange);color:#fff;margin:0 -12px 14px;padding:calc(env(safe-area-inset-top,0px) + 18px) 16px 16px;border-radius:0 0 26px 26px}
+.hero h1{font-size:1.7rem;letter-spacing:.5px;line-height:1.1}
+.hero p{font-size:.95rem;opacity:.95;margin-top:4px}
+.barre{background:rgba(255,255,255,.35);border-radius:99px;height:14px;overflow:hidden;margin-top:14px}
+.barre>span{display:block;height:100%;background:#fff;border-radius:99px;transition:width .4s}
+.hero .legende{font-size:.85rem;margin-top:6px}
+
+/* ---------- Accueil ---------- */
+.theme-titre{display:flex;align-items:center;gap:8px;margin:20px 2px 8px;font-size:1rem;font-weight:700;color:var(--th)}
+.theme-titre i{width:14px;height:14px;border-radius:5px;background:var(--th);flex:none}
+.chap-card{display:block;width:100%;text-align:left;background:#fff;border:2px solid var(--bord);border-left:8px solid var(--th);border-radius:18px;padding:14px;margin-bottom:10px;min-height:88px}
+.chap-card:active{transform:scale(.99)}
+.chap-card .num{font-size:.78rem;font-weight:700;color:var(--th);text-transform:uppercase;letter-spacing:.6px}
+.chap-card .nom{font-size:1.1rem;font-weight:700;margin:2px 0 8px;overflow-wrap:anywhere}
+.puces{display:flex;flex-wrap:wrap;gap:6px}
+.puce{font-size:.78rem;padding:2px 9px;border-radius:99px;background:var(--sable);color:var(--doux)}
+.puce.fait{background:var(--ok);color:#fff}
+.badge-ok{display:inline-block;background:var(--ok);color:#fff;font-size:.78rem;font-weight:700;border-radius:99px;padding:2px 10px;margin-left:6px;vertical-align:middle}
+.encart{background:#fff;border:2px dashed var(--canard);border-radius:16px;padding:12px 14px;margin:6px 0 4px}
+.encart summary{font-weight:700;color:var(--canard-fonce);cursor:pointer;min-height:32px;display:flex;align-items:center}
+.encart ul{margin:8px 0 0;padding-left:20px;font-size:.93rem}
+.encart li{margin-bottom:4px}
+.act-btn{display:inline-block;min-height:48px;padding:10px 18px;border:0;border-radius:14px;background:var(--canard);color:#fff;font-weight:700}
+.act-btn.sec{background:#fff;color:var(--canard-fonce);border:2px solid var(--canard)}
+.act-btn.petit{min-height:40px;padding:6px 14px;font-size:.9rem}
+.discret{font-size:.8rem;color:var(--doux);margin-top:12px}
+
+/* ---------- Chapitre ---------- */
+.nav-btn{display:inline-flex;align-items:center;gap:6px;min-height:48px;padding:8px 16px;border:2px solid var(--canard);background:#fff;color:var(--canard-fonce);border-radius:14px;font-weight:700;margin:8px 0}
+.chap-entete{border-left:8px solid var(--th);padding:2px 0 2px 12px;margin:2px 0 12px}
+.chap-entete .num{font-size:.8rem;font-weight:700;color:var(--th);text-transform:uppercase}
+.chap-entete h2{font-size:1.35rem;line-height:1.2;overflow-wrap:anywhere}
+.onglets{display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x proximity;padding:4px 2px 10px;margin:0 -12px 6px;padding-left:12px;padding-right:12px;-webkit-overflow-scrolling:touch}
+.tab-btn{flex:none;scroll-snap-align:start;min-height:48px;padding:8px 16px;border-radius:99px;border:2px solid var(--bord);background:#fff;font-weight:700;white-space:nowrap}
+.tab-btn.actif{background:var(--th);border-color:var(--th);color:#fff}
+.tab-btn .ck{margin-left:4px}
+
+.carte{background:#fff;border:2px solid var(--bord);border-radius:18px;padding:14px;margin-bottom:14px}
+.intro{background:var(--canard-cl);border-color:var(--canard-cl);font-size:1rem}
+.section-titre{font-size:1.15rem;color:var(--th);margin:4px 0 10px;overflow-wrap:anywhere}
+.carte p{margin-bottom:10px;overflow-wrap:anywhere}
+.carte p:last-child{margin-bottom:0}
+.sous-titre{font-size:.95rem;font-weight:700;margin:12px 0 6px;color:var(--canard-fonce)}
+.tbl-wrap{overflow-x:auto;margin:10px 0;border-radius:12px;border:2px solid var(--bord);-webkit-overflow-scrolling:touch}
+table{border-collapse:collapse;width:100%;font-size:.85rem}
+th,td{padding:8px;border-bottom:1px solid var(--bord);text-align:left;vertical-align:top}
+td{overflow-wrap:break-word}
+thead th{background:var(--th);color:#fff;font-weight:700;border-bottom:0}
+tbody tr:last-child td{border-bottom:0}
+tbody th{background:var(--sable);font-weight:700;font-size:.8rem;min-width:84px;overflow-wrap:normal;word-break:normal}
+td.num,th.num{text-align:right;white-space:nowrap}
+.formule{background:var(--orange-cl);border:2px dashed var(--orange);border-radius:14px;padding:10px 12px;margin:10px 0;text-align:center;font-weight:600;overflow-wrap:anywhere}
+.formule .f-t{display:block;font-size:.78rem;font-weight:700;color:var(--orange);text-transform:uppercase;letter-spacing:.5px;margin-bottom:4px}
+.formule .f-l{display:block;margin:6px 0}
+.frac{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;margin:0 4px}
+.frac>span:first-child{border-bottom:2px solid var(--encre);padding:0 6px 2px}
+.frac>span:last-child{padding:2px 6px 0}
+.points{margin:8px 0;padding-left:20px}
+.points li{margin-bottom:6px;overflow-wrap:anywhere}
+.fig{margin:12px 0;background:var(--ivoire);border:2px solid var(--bord);border-radius:14px;padding:8px}
+.fig figcaption{font-size:.8rem;color:var(--doux);text-align:center;margin-top:4px}
+.retenir{background:var(--orange);border-color:var(--orange);color:#fff}
+.retenir h3{font-size:1.15rem;margin-bottom:8px}
+.retenir ol{margin:0;padding-left:22px}
+.retenir li{margin-bottom:8px;overflow-wrap:anywhere}
+
+/* ---------- Illustrations SVG ---------- */
+.sv{display:block;width:100%;height:auto}
+.sv text{fill:var(--encre);font-size:11.5px;font-family:inherit}
+.sv .b{font-weight:700}
+.sv .s{font-size:10.5px}
+.sv .m{fill:var(--doux)}
+.sv .bl{fill:#fff}
+.sv .c{text-anchor:middle}
+.sv .e{text-anchor:end}
+.sv .fo{fill:var(--orange)} .sv .fol{fill:var(--orange-cl);stroke:var(--orange);stroke-width:1.5}
+.sv .ft{fill:var(--canard)} .sv .ftl{fill:var(--canard-cl);stroke:var(--canard);stroke-width:1.5} .sv .ftd{fill:var(--canard-fonce)}
+.sv .so{stroke:var(--orange);fill:none;stroke-width:3.5;stroke-linecap:round;stroke-linejoin:round}
+.sv .st{stroke:var(--canard);fill:none;stroke-width:3.5;stroke-linecap:round;stroke-linejoin:round}
+.sv .ax{stroke:var(--encre);stroke-width:1.5;fill:none}
+.sv .pt{stroke:var(--doux);stroke-width:1.5;stroke-dasharray:4 3;fill:none}
+.sv .fl{stroke:var(--canard-fonce);stroke-width:2;fill:none}
+.sv .ring{stroke:#b9dde0;stroke-width:6;fill:none;stroke-dasharray:2 7;stroke-linecap:round}
+.sv .tdash{fill:#fff;stroke:var(--canard);stroke-width:1.5;stroke-dasharray:5 3}
+
+/* ---------- Cas BAC ---------- */
+.org{background:var(--canard-cl);border-color:var(--canard-cl)}
+.org h3{font-size:1.1rem;color:var(--canard-fonce);margin-bottom:6px}
+.doc-t{display:inline-block;background:var(--th);color:#fff;font-size:.8rem;font-weight:700;padding:2px 10px;border-radius:99px;margin-bottom:8px}
+.cas-q{border-top:2px solid var(--bord);padding-top:12px;margin-top:12px}
+.cas-q:first-of-type{border-top:0;margin-top:0;padding-top:0}
+.pts{display:inline-block;background:var(--orange);color:#fff;font-weight:700;font-size:.8rem;padding:2px 10px;border-radius:99px;margin-bottom:6px}
+.corr-btn{min-height:48px;padding:8px 16px;border-radius:14px;border:2px solid var(--orange);background:#fff;color:#a8500c;font-weight:700;margin-top:10px}
+.corr-btn[aria-expanded="true"]{background:var(--orange);color:#fff}
+.correction{background:var(--orange-cl);border-radius:12px;padding:10px 12px;margin-top:10px;font-size:.95rem;overflow-wrap:anywhere}
+.correction p{margin-bottom:6px}
+.correction ul{margin:4px 0 8px;padding-left:20px}
+
+/* ---------- QCM / Vrai-Faux ---------- */
+.compteur{font-weight:700;color:var(--doux);margin:2px 2px 10px;font-size:.9rem}
+.q-block{background:#fff;border:2px solid var(--bord);border-radius:18px;padding:14px;margin-bottom:14px}
+.q-num{font-size:.78rem;font-weight:700;color:var(--th);text-transform:uppercase;letter-spacing:.5px;margin-bottom:4px}
+.q-text{font-weight:700;margin-bottom:10px;overflow-wrap:anywhere}
+.rep-list{display:flex;flex-direction:column;gap:8px}
+.rep-list.duo{flex-direction:row}
+.rep-list.duo .rep-btn{justify-content:center;flex:1}
+.rep-btn{display:flex;align-items:center;gap:10px;width:100%;min-height:54px;padding:10px 12px;text-align:left;border:2px solid var(--bord);border-radius:14px;background:var(--ivoire);overflow-wrap:anywhere}
+.rep-btn .lettre{flex:none;width:28px;height:28px;border-radius:50%;background:var(--sable);display:inline-flex;align-items:center;justify-content:center;font-weight:700;font-size:.85rem}
+.rep-btn:disabled{opacity:1;cursor:default}
+.rep-btn.ok{background:#2f9e44;border-color:#2f9e44;color:#fff}
+.rep-btn.ko{background:#d62828;border-color:#d62828;color:#fff}
+.rep-btn.ok .lettre,.rep-btn.ko .lettre{background:rgba(255,255,255,.3);color:#fff}
+.rep-btn.off{opacity:.55}
+.explic{margin-top:10px;background:var(--canard-cl);border-radius:12px;padding:10px 12px;font-size:.93rem;overflow-wrap:anywhere}
+.explic b.v{color:var(--ok)} .explic b.f{color:var(--ko)}
+.score{text-align:center;background:var(--canard);color:#fff;border-radius:18px;padding:18px 14px;margin-bottom:14px}
+.score .gros{font-size:2.2rem;font-weight:800;line-height:1.1}
+.score p{margin:6px 0 12px}
+.score .act-btn{background:#fff;color:var(--canard-fonce)}
+.deja{background:var(--sable);border-radius:12px;padding:8px 12px;font-size:.88rem;margin-bottom:12px}
+
+/* ---------- Flashcards ---------- */
+.cartes-liste{display:flex;flex-direction:column;gap:12px}
+.fc-card{display:block;width:100%;padding:0;border:0;background:transparent;perspective:900px;text-align:center}
+.fc-inner{display:grid;transition:transform .5s;transform-style:preserve-3d;min-height:140px}
+.fc-card.flip .fc-inner{transform:rotateY(180deg)}
+.fc-face{grid-area:1/1;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:18px;padding:16px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;overflow-wrap:anywhere;border:2px solid var(--th)}
+.fc-front{background:#fff}
+.fc-front .t{font-size:1.2rem;font-weight:800;color:var(--th)}
+.fc-front .i,.fc-back .i{font-size:.78rem;color:var(--doux)}
+.fc-back{background:var(--th);color:#fff;transform:rotateY(180deg);font-size:.98rem}
+.fc-back .i{color:rgba(255,255,255,.8)}
+
+/* ---------- Pied de page ---------- */
+footer{text-align:center;font-size:.85rem;color:var(--doux);padding:14px 12px calc(env(safe-area-inset-bottom,0px) + 14px);border-top:2px solid var(--bord);background:var(--sable)}
+@media (min-width:600px){ .rep-btn:not(:disabled):hover,.chap-card:hover,.tab-btn:hover{border-color:var(--canard)} }
+@media (prefers-reduced-motion:reduce){ .fc-inner,.barre>span{transition:none} }
+</style>
+</head>
+<body>
+<div id="app"></div>
+<footer id="pied"></footer>
+
+<!-- =====================================================================
+     DONNÉES  —  c'est la SEULE partie à modifier pour ajouter un chapitre :
+     ajouter un thème dans THEMES (si besoin) et un objet dans CHAPITRES.
+     ===================================================================== -->
+<script>
+window.APP_CONFIG = {
+  matiere: "MSGN",
+  matiereLongue: "Management, sciences de gestion et numérique",
+  niveau: "Terminale STMG",
+  lycee: "[nom du lycée]",     /* ← à remplacer */
+  ville: "[ville]"            /* ← à remplacer */
+};
+
+window.THEMES = [
+  { id: "t1", titre: "Thème 1 · Les organisations et l’activité de production de biens et services", couleur: "#0e7c86" }
+];
+
+/* ---------- Illustrations (SVG dessinés pour l'appli, sans image externe) ---------- */
+var SV_COMPLET = `<svg class="sv" viewBox="0 0 320 364" role="img" aria-label="Les étapes du coût complet, du coût d’achat jusqu’au résultat">
+<defs><marker id="ar1" markerWidth="8" markerHeight="8" refX="4" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#0a5560"/></marker></defs>
+<rect class="fol" x="20" y="6" width="280" height="42" rx="10"/>
+<text class="c b" x="160" y="24">Charges d’achat</text><text class="c s" x="160" y="40">directes + indirectes</text>
+<line class="fl" x1="160" y1="48" x2="160" y2="59" marker-end="url(#ar1)"/>
+<rect class="ft" x="20" y="66" width="280" height="30" rx="10"/><text class="c b bl" x="160" y="86">COÛT D’ACHAT</text>
+<line class="fl" x1="160" y1="96" x2="160" y2="107" marker-end="url(#ar1)"/>
+<rect class="tdash" x="30" y="114" width="260" height="24" rx="12"/><text class="c s b" x="160" y="130">STOCK · matières achetées / utilisées</text>
+<line class="fl" x1="160" y1="138" x2="160" y2="149" marker-end="url(#ar1)"/>
+<rect class="ft" x="20" y="156" width="280" height="48" rx="10"/>
+<text class="c b bl" x="160" y="176">COÛT DE PRODUCTION</text><text class="c s bl" x="160" y="193">matières utilisées + charges de production</text>
+<line class="fl" x1="160" y1="204" x2="160" y2="215" marker-end="url(#ar1)"/>
+<rect class="tdash" x="30" y="222" width="260" height="24" rx="12"/><text class="c s b" x="160" y="238">STOCK · produits fabriqués / vendus</text>
+<line class="fl" x1="160" y1="246" x2="160" y2="257" marker-end="url(#ar1)"/>
+<rect class="ftd" x="20" y="264" width="280" height="48" rx="10"/>
+<text class="c b bl" x="160" y="284">COÛT DE REVIENT</text><text class="c s bl" x="160" y="301">production vendue + coût hors production</text>
+<line class="fl" x1="160" y1="312" x2="160" y2="319" marker-end="url(#ar1)"/>
+<rect class="fo" x="20" y="326" width="280" height="32" rx="10"/><text class="c b bl" x="160" y="347">RÉSULTAT = CA − coût de revient</text>
+</svg>`;
+
+var SV_VARFIXE = `<svg class="sv" viewBox="0 0 320 196" role="img" aria-label="Une charge variable croît avec l’activité, une charge fixe reste stable avec des paliers">
+<text class="c b" x="88" y="16">Charge variable</text><text class="c b" x="250" y="16">Charge fixe</text>
+<path class="ax" d="M30 30 V150 H150"/><path class="ax" d="M190 30 V150 H310"/>
+<text class="s m" x="36" y="40">€</text><text class="s m" x="196" y="40">€</text>
+<text class="s m e" x="150" y="166">activité</text><text class="s m e" x="310" y="166">activité</text>
+<path class="so" d="M30 150 L145 48"/>
+<path class="st" d="M190 112 H250 V72 H310"/>
+<text class="s b" x="256" y="96" style="fill:#0a5560">palier</text>
+<text class="c s" x="90" y="186">croît avec l’activité</text><text class="c s" x="250" y="186">stable, avec des paliers</text>
+</svg>`;
+
+var SV_SEUIL = `<svg class="sv" viewBox="0 0 320 222" role="img" aria-label="Graphique du seuil de rentabilité : la droite de marge coupe la droite des charges fixes">
+<path class="ax" d="M40 190 H306"/><path class="ax" d="M40 190 V16"/>
+<text class="s m e" x="34" y="24">€</text>
+<path class="so" d="M40 190 L300 20"/>
+<path class="st" d="M40 100 H300"/>
+<path class="pt" d="M178 100 V190"/>
+<circle cx="178" cy="100" r="5" class="ftd"/>
+<text class="s b" x="48" y="34" style="fill:#b85a0e">Marge sur coût variable</text><text class="s" x="48" y="48" style="fill:#b85a0e">y₁ = a · x</text>
+<text class="s b" x="48" y="90" style="fill:#0a5560">Charges fixes  y₂ = b</text>
+<text class="c s m" x="112" y="182">perte</text><text class="c s m" x="244" y="182">bénéfice</text>
+<text class="c s b" x="178" y="208">Seuil de rentabilité</text>
+<text class="s m e" x="306" y="208">CA (€)</text>
+</svg>`;
+
+var SV_SPEC = `<svg class="sv" viewBox="0 0 320 176" role="img" aria-label="De la marge sur coût variable au résultat en retirant les charges fixes directes puis indirectes">
+<rect class="ft" x="20" y="8" width="280" height="30" rx="8"/><text class="c b bl" x="160" y="28">Chiffre d’affaires</text>
+<rect class="fol" x="20" y="46" width="112" height="30" rx="8"/><text class="c s b" x="76" y="65">Charges variables</text>
+<rect class="ftl" x="132" y="46" width="168" height="30" rx="8"/><text class="c s b" x="216" y="65">Marge sur coût variable</text>
+<text class="s e" x="126" y="105">Charges fixes directes</text>
+<rect class="fol" x="132" y="84" width="52" height="30" rx="8"/>
+<rect class="ftl" x="184" y="84" width="116" height="30" rx="8"/><text class="c s b" x="242" y="97">Marge sur</text><text class="c s b" x="242" y="109">coût spécifique</text>
+<text class="s e" x="178" y="143">Charges fixes indirectes</text>
+<rect class="fol" x="184" y="122" width="52" height="30" rx="8"/>
+<rect class="fo" x="236" y="122" width="64" height="30" rx="8"/><text class="c s b bl" x="268" y="141">Résultat</text>
+</svg>`;
+
+var SV_PLM = `<svg class="sv" viewBox="0 0 320 224" role="img" aria-label="Les cinq étapes du cycle de vie d’un produit : extraction, fabrication, distribution, utilisation, fin de vie">
+<circle class="ring" cx="160" cy="112" r="68"/>
+<text class="c b" x="160" y="110" style="font-size:15px;fill:#0a5560">PLM</text><text class="c s m" x="160" y="126">cycle de vie</text>
+<circle class="ft" cx="160" cy="44" r="16"/><text class="c b bl" x="160" y="49">1</text><text class="c b" x="160" y="18">Extraction</text>
+<circle class="ft" cx="225" cy="91" r="16"/><text class="c b bl" x="225" y="96">2</text><text class="b" x="246" y="95">Fabrication</text>
+<circle class="ft" cx="200" cy="167" r="16"/><text class="c b bl" x="200" y="172">3</text><text class="c b" x="200" y="203">Distribution</text>
+<circle class="ft" cx="120" cy="167" r="16"/><text class="c b bl" x="120" y="172">4</text><text class="c b" x="120" y="203">Utilisation</text>
+<circle class="fo" cx="95" cy="91" r="16"/><text class="c b bl" x="95" y="96">5</text><text class="e b" x="74" y="90">Fin de vie</text><text class="e s m" x="74" y="104">déchets,</text><text class="e s m" x="74" y="117">recyclage</text>
+</svg>`;
+
+var SV_CAS = `<svg class="sv" viewBox="0 0 320 200" role="img" aria-label="Prix de vente et coût variable unitaires des deux savons">
+<rect class="fo" x="20" y="6" width="12" height="12" rx="3"/><text class="s" x="38" y="16">Prix de vente unitaire</text>
+<rect class="ft" x="20" y="24" width="12" height="12" rx="3"/><text class="s" x="38" y="34">Coût variable unitaire</text>
+<path class="ax" d="M24 170 H304"/>
+<rect class="fo" x="50" y="98" width="44" height="72" rx="4"/><text class="c s b" x="72" y="92">6 €</text>
+<rect class="ft" x="98" y="126.8" width="44" height="43.2" rx="4"/><text class="c s b" x="120" y="121">3,60 €</text>
+<rect class="fo" x="185" y="74" width="44" height="96" rx="4"/><text class="c s b" x="207" y="68">8 €</text>
+<rect class="ft" x="233" y="107.6" width="44" height="62.4" rx="4"/><text class="c s b" x="255" y="102">5,20 €</text>
+<text class="c b" x="96" y="190">Savon Algues</text><text class="c b" x="231" y="190">Savon Lavande</text>
+</svg>`;
+
+window.CHAPITRES = [
+{
+  id: "ch5", theme: "t1", num: 5, titre: "Le contrôle des coûts",
+  intro: `Fixer un prix, choisir un produit à développer ou décider d’arrêter une activité : toutes ces décisions s’appuient sur la connaissance des coûts. Selon la question posée, on regroupe les charges de trois façons : coût complet, coût variable et coût spécifique. Le chapitre se termine par le suivi d’un produit sur toute sa vie, de ses matières premières à sa fin de vie.`,
+  sections: [
+    { titre: "1. Le coût complet", blocs: [
+      { t: "p", html: `Un <b>coût</b> rassemble les charges rattachées à un objet précis (un produit, une commande, une activité) sur une période, souvent le mois. Une <b>charge</b> est la dépense supportée par l’organisation ; le coût est cette dépense, valorisée en euros, une fois rattachée à l’objet étudié.` },
+      { t: "table", entetes: ["", "Commande", "Produit en série"], lignes: [
+        ["Production", "Sur demande : pièce unique, lot ou service", "Pour le stock : objets identiques ou presque"],
+        ["Utilité du coût", "Rédiger un devis, donc proposer un prix au client", "Mesurer le résultat de chaque produit pour décider"],
+        ["Exemple", "Un menuisier chiffre une cuisine sur mesure", "Une usine fabrique des milliers de mugs identiques"] ] },
+      { t: "svg", svg: SV_COMPLET, legende: "Du coût d’achat au résultat : le stock fait le lien entre les étapes." },
+      { t: "table", entetes: ["", "Charge directe", "Charge indirecte"], lignes: [
+        ["Définition", "Rattachable tout de suite à un seul produit ou une seule commande", "Commune à plusieurs produits, activités ou commandes"],
+        ["Traitement", "Affectée telle quelle au coût", "Regroupée par centre d’analyse, puis répartie"],
+        ["Exemple", "Le tissu d’un seul modèle de sac", "Le loyer de l’atelier où l’on fabrique tous les sacs"] ] },
+      { t: "formule", titre: "Les calculs à connaître", lignes: [
+        "Coût d’achat = charges directes d’achat + charges indirectes d’achat",
+        "Coût de production = coût d’achat des matières utilisées + charges directes de production + charges indirectes de production",
+        "Coût de revient = coût de production des produits vendus + coût hors production",
+        "Résultat = chiffre d’affaires − coût de revient" ] },
+      { t: "p", html: `<b>Pourquoi des stocks ?</b> On n’utilise pas forcément toutes les matières achetées, et l’on ne vend pas forcément tous les produits fabriqués : il faut donc distinguer matières <i>achetées</i> et <i>utilisées</i>, produits <i>fabriqués</i> et <i>vendus</i>.` }
+    ] },
+    { titre: "2. Les coûts partiels : charges variables, fixes et seuil", blocs: [
+      { t: "p", html: `Le coût complet regarde surtout le passé et convient aux situations stables. Pour prévoir dans un environnement qui change vite, on classe plutôt les charges selon leur réaction à l’activité.` },
+      { t: "table", entetes: ["", "Charge variable", "Charge fixe"], lignes: [
+        ["Lien avec l’activité", "Évolue avec le volume produit ou vendu", "Reste la même, quelle que soit l’activité"],
+        ["Origine", "Opérations : achats, production, ventes", "Existence et moyens de l’entreprise (structure)"],
+        ["Exemples", "Matières, emballages, commissions", "Loyer, assurance, amortissement"],
+        ["Cas particulier", "Autre nom : charge opérationnelle", "Monte par paliers après un nouvel investissement"] ] },
+      { t: "svg", svg: SV_VARFIXE, legende: "Charge variable et charge fixe face à l’activité." },
+      { t: "formule", titre: "Marge et résultat", lignes: [
+        "Marge sur coût variable (MCV) = CA − charges variables",
+        "Résultat = MCV − charges fixes",
+        "Taux de MCV = MCV ÷ CA" ] },
+      { t: "points", titre: "À quoi sert la MCV ?", items: [
+        "Mesurer la performance et la rentabilité d’un produit ou d’une activité.",
+        "Voir sa contribution à la couverture des charges fixes.",
+        "Aider à choisir : développer la production ou arrêter l’activité." ] },
+      { t: "formule", titre: "Seuil de rentabilité (chiffre d’affaires critique)", html: `Seuil de rentabilité = <span class="frac"><span>Charges fixes</span><span>Taux de MCV</span></span>` },
+      { t: "p", html: `C’est le chiffre d’affaires pour lequel le résultat est nul : le minimum à réaliser pour couvrir les charges fixes. En dessous, l’entreprise perd de l’argent ; au-dessus, elle en gagne.` },
+      { t: "svg", svg: SV_SEUIL, legende: "Méthode graphique : le seuil se lit là où la droite de marge coupe celle des charges fixes." }
+    ] },
+    { titre: "3. Coûts spécifiques et cycle de vie du produit", blocs: [
+      { t: "p", html: `La méthode des <b>coûts spécifiques</b> ne conserve, pour un produit ou une activité, que les charges qui disparaîtraient avec lui : ses charges directes (variables et fixes) et ses charges indirectes variables, qui suivent le nombre d’unités d’œuvre.` },
+      { t: "formule", titre: "Marges et résultat", lignes: [
+        "Marge sur coût spécifique (MCS) = MCV − charges fixes directes",
+        "Résultat = MCS − charges fixes indirectes",
+        "Plusieurs produits : résultat global = total des MCS − charges fixes indirectes non imputées" ] },
+      { t: "svg", svg: SV_SPEC, legende: "On retire d’abord les charges fixes propres au produit, puis les charges communes." },
+      { t: "p", html: `La <b>gestion du cycle de vie du produit</b> (PLM, <i>Product Lifecycle Management</i>) suit un produit de sa conception à sa fin de vie pour mesurer son impact, notamment sur l’environnement. Elle suit cinq étapes.` },
+      { t: "svg", svg: SV_PLM, legende: "Les cinq étapes du cycle de vie. La dernière pose la question du recyclage et du développement durable." },
+      { t: "points", titre: "Ses bénéfices", items: [
+        "Mise sur le marché plus rapide.",
+        "Meilleure qualité du produit.",
+        "Moins de prototypes coûteux.",
+        "Moins de déchets, donc des coûts de traitement maîtrisés (comparer les scénarios de traitement et les partenaires)." ] }
+    ] }
+  ],
+  retenir: [
+    "Un coût regroupe les charges rattachées à un objet sur une période ; une charge est la dépense de l’organisation.",
+    "Coût de revient = coût de production des produits vendus + coût hors production ; résultat = CA − coût de revient.",
+    "Une charge directe va tout de suite à un produit ; une charge indirecte est commune et se répartit grâce aux centres d’analyse.",
+    "MCV = CA − charges variables ; résultat = MCV − charges fixes ; seuil de rentabilité = charges fixes ÷ taux de MCV.",
+    "Avec les coûts spécifiques : résultat = MCS − charges fixes indirectes. Le cycle de vie (PLM) compte 5 étapes, de l’extraction à la fin de vie."
+  ],
+
+  bac: {
+    organisation: { nom: "Savonnerie Marée Douce (entreprise fictive)",
+      texte: `Petit atelier artisanal installé sur la côte, qui fabrique deux savons vendus en boutique et en ligne : « Algues » et « Lavande ». La gérante prépare le budget du mois. Elle veut savoir si l’activité est rentable et si chaque gamme mérite d’être gardée.`,
+      svg: SV_CAS, legende: "Prix de vente et coût variable pour une unité." },
+    documents: [
+      { titre: "Document 1 · Informations de la gérante", type: "texte", html: `<ul class="points"><li>Chaque savon a ses propres charges fixes (moule, machine dédiée) : elles disparaîtraient avec lui.</li><li>Des charges fixes communes aux deux gammes (loyer de l’atelier, assurance, site web) s’élèvent à <b>4 200 €</b> par mois.</li><li>La gérante hésite à arrêter la Lavande, dont la marge par savon lui semble faible.</li></ul>` },
+      { titre: "Document 2 · Données du mois", type: "tableau", entetes: ["", "Algues", "Lavande"], lignes: [
+        ["Quantité vendue", "3 000", "2 000"],
+        ["Prix de vente unitaire HT", "6,00 €", "8,00 €"],
+        ["Coût variable unitaire", "3,60 €", "5,20 €"],
+        ["Charges fixes directes", "2 400 €", "3 000 €"] ] }
+    ],
+    questions: [
+      { pts: 2, enonce: "Calculez, pour chaque savon, la marge sur coût variable du mois et son taux.",
+        correction: `<p><b>Algues</b></p><ul><li>CA = 3 000 × 6 = 18 000 €</li><li>Charges variables = 3 000 × 3,60 = 10 800 €</li><li>MCV = 18 000 − 10 800 = <b>7 200 €</b> ; taux = 7 200 ÷ 18 000 = <b>40 %</b></li></ul><p><b>Lavande</b></p><ul><li>CA = 2 000 × 8 = 16 000 €</li><li>Charges variables = 2 000 × 5,20 = 10 400 €</li><li>MCV = 16 000 − 10 400 = <b>5 600 €</b> ; taux = 5 600 ÷ 16 000 = <b>35 %</b></li></ul>` },
+      { pts: 4, enonce: "Déterminez le résultat mensuel de l’entreprise, puis son seuil de rentabilité. Que concluez-vous ?",
+        correction: `<ul><li>MCV totale = 7 200 + 5 600 = <b>12 800 €</b> ; CA total = 18 000 + 16 000 = <b>34 000 €</b></li><li>Charges fixes totales = 2 400 + 3 000 + 4 200 = <b>9 600 €</b></li><li>Résultat = 12 800 − 9 600 = <b>3 200 €</b> (bénéfice)</li><li>Taux de MCV global = 12 800 ÷ 34 000 ≈ 37,65 %</li><li>Seuil de rentabilité = 9 600 ÷ (12 800 ÷ 34 000) = <b>25 500 €</b> de CA</li></ul><p><b>Conclusion :</b> avec 34 000 € de CA, l’atelier dépasse son seuil de 8 500 € : il est rentable.</p>` },
+      { pts: 4, enonce: "Calculez la marge sur coût spécifique de chaque savon. Arrêter la Lavande serait-il judicieux ? Justifiez par un calcul.",
+        correction: `<ul><li>MCS Algues = 7 200 − 2 400 = <b>4 800 €</b></li><li>MCS Lavande = 5 600 − 3 000 = <b>2 600 €</b></li><li>Contrôle : (4 800 + 2 600) − 4 200 = 3 200 €, le même résultat que précédemment.</li></ul><p>La MCS de la Lavande est positive : elle contribue à payer les charges communes. Si l’on arrêtait cette gamme, les charges communes resteraient : résultat = 4 800 − 4 200 = <b>600 €</b>, soit 2 600 € de moins qu’aujourd’hui.</p><p><b>Conclusion :</b> il ne faut pas arrêter la Lavande, malgré son taux de marge plus faible.</p>` }
+    ]
+  },
+
+  qcm: [
+    { q: "Un atelier fabrique des chaises et des tables. Laquelle de ces charges est indirecte ?",
+      options: ["Le bois acheté uniquement pour les chaises", "Le loyer de l’atelier, utilisé pour les deux gammes", "Le vernis acheté pour une commande de tables", "Les heures d’un ouvrier passées sur une seule table sur mesure"],
+      bonne: 1, explication: "Le loyer sert aux deux gammes : on ne peut pas le rattacher d’emblée à un seul produit. Il doit être réparti. Les trois autres charges sont liées à un seul produit ou à une seule commande : elles sont directes." },
+    { q: "Comment calcule-t-on le coût de production des produits finis fabriqués ?",
+      options: ["Coût d’achat des matières achetées + charges de distribution", "Chiffre d’affaires − charges fixes", "Coût d’achat des matières achetées + charges de structure", "Coût d’achat des matières utilisées + charges directes et indirectes de production"],
+      bonne: 3, explication: "On part des matières réellement utilisées (le stock fait la différence avec les matières achetées), puis on ajoute les charges directes et indirectes de production." },
+    { q: "Une boutique réalise 50 000 € de chiffre d’affaires pour 32 000 € de charges variables. Quelle est sa marge sur coût variable ?",
+      options: ["18 000 €", "32 000 €", "50 000 €", "82 000 €"],
+      bonne: 0, explication: "MCV = CA − charges variables = 50 000 − 32 000 = 18 000 €. Son taux est 18 000 ÷ 50 000 = 36 %." },
+    { q: "Les charges fixes d’une entreprise sont de 12 000 € et son taux de MCV est de 40 %. Quel est son seuil de rentabilité ?",
+      options: ["4 800 €", "12 000 €", "30 000 €", "48 000 €"],
+      bonne: 2, explication: "Seuil = charges fixes ÷ taux de MCV = 12 000 ÷ 0,40 = 30 000 €. Vérification : 40 % de 30 000 = 12 000, qui couvre exactement les charges fixes." },
+    { q: "Avec la méthode des coûts spécifiques, comment obtient-on le résultat ?",
+      options: ["CA − coût de revient hors production", "Marge sur coût spécifique + charges fixes indirectes", "Marge sur coût variable − charges variables", "Marge sur coût spécifique − charges fixes indirectes"],
+      bonne: 3, explication: "On retire de la marge sur coût spécifique les charges fixes indirectes, c’est-à-dire celles qui sont communes et ne disparaîtraient pas avec un seul produit." },
+    { q: "Dans le cycle de vie d’un produit, quelle étape suit directement la fabrication ?",
+      options: ["L’extraction des matières premières", "La distribution", "L’utilisation par le client", "La fin de vie"],
+      bonne: 1, explication: "L’ordre est : extraction, fabrication, distribution, utilisation, fin de vie. La dernière étape pose les questions de déchets et de recyclage." }
+  ],
+
+  vf: [
+    { q: "Une charge fixe ne change jamais, même si l’entreprise investit pour produire beaucoup plus.",
+      bonne: false, explication: "Faux. Une charge fixe est indépendante de l’activité dans une structure donnée, mais elle peut monter par paliers quand l’entreprise s’équipe pour produire davantage." },
+    { q: "Le coût de revient est égal au coût de production des produits vendus augmenté du coût hors production.",
+      bonne: true, explication: "Vrai. Le coût de revient est le coût au stade final : production des produits vendus plus coûts hors production." },
+    { q: "Au seuil de rentabilité, l’entreprise ne réalise ni bénéfice ni perte.",
+      bonne: true, explication: "Vrai. Le résultat est nul : la marge sur coût variable couvre exactement les charges fixes." },
+    { q: "Les charges indirectes sont d’abord regroupées par centres d’analyse avant d’être affectées aux coûts.",
+      bonne: true, explication: "Vrai. Étant communes à plusieurs produits ou activités, elles subissent un retraitement avant d’être réparties." },
+    { q: "La gestion du cycle de vie d’un produit s’arrête dès que le produit est vendu.",
+      bonne: false, explication: "Faux. Elle suit le produit jusqu’à sa fin de vie : utilisation, déchets, recyclage." }
+  ],
+
+  cartes: [
+    { notion: "Coût de revient", def: "Total des charges engagées pour fabriquer et vendre un produit : coût de production des produits vendus plus coût hors production." },
+    { notion: "Charge indirecte", def: "Charge commune à plusieurs produits. Elle est regroupée par centre d’analyse, puis répartie entre les coûts." },
+    { notion: "Charge fixe", def: "Charge indépendante du volume d’activité sur la période (loyer, assurance, amortissement), avec des sauts par paliers après un investissement." },
+    { notion: "Marge sur coût variable", def: "Chiffre d’affaires moins charges variables : la somme qui reste pour payer les charges fixes puis dégager un résultat." },
+    { notion: "Seuil de rentabilité", def: "Chiffre d’affaires pour lequel le résultat est nul. On le calcule en divisant les charges fixes par le taux de MCV." },
+    { notion: "Marge sur coût spécifique", def: "Marge sur coût variable diminuée des charges fixes propres au produit : elle montre ce que le produit rapporte vraiment." }
+  ]
+}
+];
+</script>
+
+<!-- =====================================================================
+     MOTEUR  —  identique pour tous les chapitres, ne dépend d'aucun chapitre précis.
+     ===================================================================== -->
+<script>
+(function () {
+  "use strict";
+  var CFG = window.APP_CONFIG, THEMES = window.THEMES, CHAPITRES = window.CHAPITRES;
+  var CLE = "msgn-stmg-progression-v1";
+  var ONGLETS = [
+    { id: "cours", nom: "Cours" }, { id: "bac", nom: "Cas BAC" }, { id: "qcm", nom: "QCM", suivi: true },
+    { id: "vf", nom: "Vrai / Faux", suivi: true }, { id: "cartes", nom: "Flashcards", suivi: true }
+  ];
+  var SUIVIS = ONGLETS.filter(function (o) { return o.suivi; }).map(function (o) { return o.id; });
+  var app = document.getElementById("app");
+  var installPrompt = null;
+
+  /* ---------- Outils ---------- */
+  function el(tag, cls, html) { var e = document.createElement(tag); if (cls) e.className = cls; if (html != null) e.innerHTML = html; return e; }
+  function chapitre(id) { return CHAPITRES.filter(function (c) { return c.id === id; })[0]; }
+  function theme(id) { return THEMES.filter(function (t) { return t.id === id; })[0] || THEMES[0]; }
+  function pluriel(n, mot) { return n + " " + mot + (n > 1 ? "s" : ""); }
+
+  /* ---------- Progression (localStorage, uniquement sur l'appareil) ---------- */
+  function charger() { try { return JSON.parse(localStorage.getItem(CLE)) || {}; } catch (e) { return {}; } }
+  function sauver() { try { localStorage.setItem(CLE, JSON.stringify(progression)); } catch (e) {} }
+  var progression = charger();
+  function marquerFait(idChap, cle, score) {
+    var p = progression[idChap] || (progression[idChap] = {});
+    var avant = p[cle] && typeof p[cle].score === "number" ? p[cle].score : 0;
+    p[cle] = { fait: true, score: Math.max(avant, score || 0) };
+    sauver();
+  }
+  function estFait(idChap, cle) { var p = progression[idChap]; return !!(p && p[cle] && p[cle].fait); }
+  function estValide(idChap) { return SUIVIS.every(function (k) { return estFait(idChap, k); }); }
+  function nbChapitresValides() { return CHAPITRES.filter(function (c) { return estValide(c.id); }).length; }
+  function nbTachesFaites() { var n = 0; CHAPITRES.forEach(function (c) { SUIVIS.forEach(function (k) { if (estFait(c.id, k)) n++; }); }); return n; }
+
+  /* ---------- Routage par ancre (#/ ou #/c/<id>/<onglet>) ---------- */
+  function aller(hash) { if (location.hash === hash) route(); else location.hash = hash; }
+  function route() {
+    var h = location.hash.replace(/^#\/?/, "").split("/");
+    if (h[0] === "c" && chapitre(h[1])) afficherChapitre(h[1], ONGLETS.some(function (o) { return o.id === h[2]; }) ? h[2] : "cours");
+    else afficherAccueil();
+    window.scrollTo(0, 0);
+  }
+  window.addEventListener("hashchange", route);
+
+  /* ---------- Accueil ---------- */
+  function afficherAccueil() {
+    app.innerHTML = "";
+    var total = CHAPITRES.length * SUIVIS.length, faites = nbTachesFaites();
+    var pct = total ? Math.round(100 * faites / total) : 0;
+    var hero = el("header", "hero");
+    hero.appendChild(el("h1", null, CFG.matiere + " · " + CFG.niveau));
+    hero.appendChild(el("p", null, CFG.matiereLongue));
+    var barre = el("div", "barre"); barre.setAttribute("role", "progressbar"); barre.setAttribute("aria-valuenow", pct); barre.setAttribute("aria-valuemin", 0); barre.setAttribute("aria-valuemax", 100);
+    barre.appendChild(el("span")); barre.firstChild.style.width = pct + "%"; hero.appendChild(barre);
+    hero.appendChild(el("div", "legende", nbChapitresValides() + " / " + pluriel(CHAPITRES.length, "chapitre") + " validé" + (nbChapitresValides() > 1 ? "s" : "") + " · " + pct + " %"));
+    app.appendChild(hero);
+
+    app.appendChild(encartInstallation());
+
+    THEMES.forEach(function (th) {
+      var liste = CHAPITRES.filter(function (c) { return c.theme === th.id; });
+      if (!liste.length) return;
+      var titre = el("div", "theme-titre"); titre.style.setProperty("--th", th.couleur);
+      titre.appendChild(el("i")); titre.appendChild(el("span", null, th.titre)); app.appendChild(titre);
+      liste.forEach(function (c) {
+        var carte = el("button", "chap-card"); carte.type = "button"; carte.style.setProperty("--th", th.couleur);
+        carte.appendChild(el("div", "num", "Chapitre " + c.num));
+        carte.appendChild(el("div", "nom", c.titre + (estValide(c.id) ? '<span class="badge-ok">✓ Validé</span>' : "")));
+        var puces = el("div", "puces");
+        ONGLETS.filter(function (o) { return o.suivi; }).forEach(function (o) {
+          puces.appendChild(el("span", "puce" + (estFait(c.id, o.id) ? " fait" : ""), (estFait(c.id, o.id) ? "✓ " : "") + o.nom));
+        });
+        carte.appendChild(puces);
+        carte.addEventListener("click", function () { aller("#/c/" + c.id + "/cours"); });
+        app.appendChild(carte);
+      });
+    });
+
+    var bas = el("p", "discret", "Ta progression est enregistrée uniquement sur cet appareil. Aucun compte, aucune donnée envoyée.");
+    app.appendChild(bas);
+    var raz = el("button", "act-btn sec petit", "Effacer ma progression"); raz.type = "button"; raz.style.marginTop = "8px";
+    raz.addEventListener("click", function () {
+      if (window.confirm("Effacer toute ta progression sur cet appareil ?")) { progression = {}; sauver(); afficherAccueil(); }
+    });
+    app.appendChild(raz);
+  }
+
+  function encartInstallation() {
+    var standalone = (window.matchMedia && window.matchMedia("(display-mode: standalone)").matches) || window.navigator.standalone;
+    var d = el("details", "encart"); if (standalone) d.className += " hidden";
+    d.appendChild(el("summary", null, "📲 Installer l’appli sur ton téléphone"));
+    d.appendChild(el("ul", null,
+      "<li><b>Android (Chrome) :</b> touche le menu ⋮ en haut à droite, puis « Installer l’application » ou « Ajouter à l’écran d’accueil ».</li>" +
+      "<li><b>iPhone (Safari) :</b> touche le bouton Partager (carré avec une flèche), puis « Sur l’écran d’accueil », puis « Ajouter ».</li>" +
+      "<li>Ouvre l’appli une première fois avec du réseau : ensuite elle fonctionne sans connexion.</li>"));
+    var b = el("button", "act-btn petit", "Installer maintenant"); b.type = "button"; b.id = "btn-install"; b.style.marginTop = "10px";
+    b.hidden = !installPrompt;
+    b.addEventListener("click", function () { if (installPrompt) { installPrompt.prompt(); installPrompt = null; b.hidden = true; } });
+    d.appendChild(b);
+    return d;
+  }
+  window.addEventListener("beforeinstallprompt", function (e) { e.preventDefault(); installPrompt = e; var b = document.getElementById("btn-install"); if (b) b.hidden = false; });
+
+  /* ---------- Chapitre ---------- */
+  function afficherChapitre(id, onglet) {
+    var c = chapitre(id), th = theme(c.theme);
+    app.innerHTML = ""; app.style.setProperty("--th", th.couleur);
+    var retour = el("button", "nav-btn", "‹ Chapitres"); retour.type = "button";
+    retour.addEventListener("click", function () { aller("#/"); });
+    app.appendChild(retour);
+    var ent = el("div", "chap-entete");
+    ent.appendChild(el("div", "num", "Chapitre " + c.num + (estValide(id) ? " · ✓ validé" : "")));
+    ent.appendChild(el("h2", null, c.titre));
+    app.appendChild(ent);
+
+    var barre = el("nav", "onglets"); barre.setAttribute("aria-label", "Sections du chapitre");
+    ONGLETS.forEach(function (o) {
+      var b = el("button", "tab-btn" + (o.id === onglet ? " actif" : ""), o.nom + (o.suivi && estFait(id, o.id) ? '<span class="ck">✓</span>' : ""));
+      b.type = "button"; b.setAttribute("data-onglet", o.id);
+      b.addEventListener("click", function () { aller("#/c/" + id + "/" + o.id); });
+      barre.appendChild(b);
+    });
+    app.appendChild(barre);
+    var actif = barre.querySelector(".actif");
+    if (actif) barre.scrollLeft = Math.max(0, actif.offsetLeft - 12);
+
+    var panneau = el("section", "panneau");
+    ({ cours: panneauCours, bac: panneauBac, qcm: panneauQcm, vf: panneauVf, cartes: panneauCartes })[onglet](c, panneau);
+    app.appendChild(panneau);
+  }
+
+  /* ---------- Blocs du cours ---------- */
+  function blocTable(b) {
+    var w = el("div", "tbl-wrap"), t = el("table");
+    var th = "<thead><tr>" + b.entetes.map(function (h) { return "<th>" + h + "</th>"; }).join("") + "</tr></thead>";
+    var tb = "<tbody>" + b.lignes.map(function (l) {
+      return "<tr>" + l.map(function (cel, i) {
+        var num = /^[\d\s.,€%−-]+$/.test(cel) ? " num" : "";
+        return i === 0 ? '<th scope="row">' + cel + "</th>" : '<td class="' + num.trim() + '">' + cel + "</td>";
+      }).join("") + "</tr>";
+    }).join("") + "</tbody>";
+    t.innerHTML = th + tb; w.appendChild(t); return w;
+  }
+  function blocs(liste, conteneur) {
+    liste.forEach(function (b) {
+      var n;
+      if (b.t === "p") n = el("p", null, b.html);
+      else if (b.t === "table") n = blocTable(b);
+      else if (b.t === "formule") {
+        n = el("div", "formule");
+        if (b.titre) n.appendChild(el("span", "f-t", b.titre));
+        if (b.lignes) b.lignes.forEach(function (l) { n.appendChild(el("span", "f-l", l)); });
+        if (b.html) n.appendChild(el("span", "f-l", b.html));
+      } else if (b.t === "points") {
+        n = el("div"); if (b.titre) n.appendChild(el("div", "sous-titre", b.titre));
+        n.appendChild(el("ul", "points", b.items.map(function (i) { return "<li>" + i + "</li>"; }).join("")));
+      } else if (b.t === "svg") {
+        n = el("figure", "fig"); n.style.margin = "12px 0"; n.innerHTML = b.svg;
+        if (b.legende) n.appendChild(el("figcaption", null, b.legende));
+      }
+      if (n) conteneur.appendChild(n);
+    });
+  }
+
+  /* ---------- 1. Cours ---------- */
+  function panneauCours(c, p) {
+    p.appendChild(el("div", "carte intro", "<p>" + c.intro + "</p>"));
+    c.sections.forEach(function (s) {
+      var carte = el("div", "carte"); carte.appendChild(el("h3", "section-titre", s.titre));
+      blocs(s.blocs, carte); p.appendChild(carte);
+    });
+    var r = el("div", "carte retenir"); r.appendChild(el("h3", null, "À retenir"));
+    r.appendChild(el("ol", null, c.retenir.map(function (x) { return "<li>" + x + "</li>"; }).join("")));
+    p.appendChild(r);
+  }
+
+  /* ---------- 2. Cas BAC ---------- */
+  function panneauBac(c, p) {
+    var b = c.bac;
+    var org = el("div", "carte org"); org.appendChild(el("h3", null, b.organisation.nom));
+    org.appendChild(el("p", null, b.organisation.texte));
+    if (b.organisation.svg) { var f = el("figure", "fig"); f.style.margin = "12px 0 0"; f.innerHTML = b.organisation.svg; if (b.organisation.legende) f.appendChild(el("figcaption", null, b.organisation.legende)); org.appendChild(f); }
+    p.appendChild(org);
+    b.documents.forEach(function (d) {
+      var carte = el("div", "carte"); carte.appendChild(el("span", "doc-t", d.titre));
+      if (d.type === "tableau") carte.appendChild(blocTable(d)); else carte.appendChild(el("div", null, d.html));
+      p.appendChild(carte);
+    });
+    var total = b.questions.reduce(function (s, q) { return s + q.pts; }, 0);
+    var tr = el("div", "carte"); tr.appendChild(el("h3", "section-titre", "Travail à faire (" + total + " points)"));
+    b.questions.forEach(function (q, i) {
+      var bloc = el("div", "cas-q");
+      bloc.appendChild(el("span", "pts", "Question " + (i + 1) + " · " + q.pts + " pts"));
+      bloc.appendChild(el("p", null, q.enonce));
+      var btn = el("button", "corr-btn", "Voir la correction"); btn.type = "button"; btn.setAttribute("aria-expanded", "false");
+      var corr = el("div", "correction hidden", q.correction);
+      btn.addEventListener("click", function () {
+        var ouvert = bloc.querySelector(".correction").classList.toggle("hidden") === false;
+        bloc.querySelector(".corr-btn").setAttribute("aria-expanded", ouvert ? "true" : "false");
+        bloc.querySelector(".corr-btn").textContent = ouvert ? "Masquer la correction" : "Voir la correction";
+      });
+      bloc.appendChild(btn); bloc.appendChild(corr); tr.appendChild(bloc);
+    });
+    p.appendChild(tr);
+  }
+
+  /* ---------- Correction commune QCM / Vrai-Faux ---------- */
+  /* Les boutons sont cherchés DANS le bloc de la question, jamais dans la page entière. */
+  function corriger(bloc, choisi, bon, texte) {
+    if (bloc.getAttribute("data-fait") === "1") return null;
+    bloc.setAttribute("data-fait", "1");
+    var boutons = bloc.querySelectorAll(".rep-btn");
+    Array.prototype.forEach.call(boutons, function (b) {
+      var i = Number(b.getAttribute("data-i"));
+      b.disabled = true;
+      if (i === bon) b.classList.add("ok");
+      else if (i === choisi) b.classList.add("ko");
+      else b.classList.add("off");
+    });
+    var ex = bloc.querySelector(".explic");
+    ex.innerHTML = (choisi === bon ? '<b class="v">Bonne réponse. </b>' : '<b class="f">Mauvaise réponse. </b>') + texte;
+    ex.classList.remove("hidden");
+    return choisi === bon;
+  }
+
+  /* ---------- 3. QCM ---------- */
+  function panneauQcm(c, p) {
+    var nb = c.qcm.length, repondues = 0, score = 0;
+    var d = progression[c.id] && progression[c.id].qcm;
+    if (d && d.fait) p.appendChild(el("div", "deja", "✓ Déjà fait · meilleur score : " + d.score + " / " + nb + ". Tu peux recommencer pour t’entraîner."));
+    var compteur = el("div", "compteur", "0 / " + nb + " répondue" + (nb > 1 ? "s" : "")); p.appendChild(compteur);
+    c.qcm.forEach(function (q, i) {
+      var bloc = el("div", "q-block"); bloc.setAttribute("data-q", i);
+      bloc.appendChild(el("div", "q-num", "Question " + (i + 1) + " / " + nb));
+      bloc.appendChild(el("p", "q-text", q.q));
+      var liste = el("div", "rep-list");
+      q.options.forEach(function (o, j) {
+        var b = el("button", "rep-btn", '<span class="lettre">' + "ABCD".charAt(j) + "</span><span>" + o + "</span>");
+        b.type = "button"; b.setAttribute("data-i", j); liste.appendChild(b);
+      });
+      bloc.appendChild(liste); bloc.appendChild(el("div", "explic hidden")); p.appendChild(bloc);
+      Array.prototype.forEach.call(bloc.querySelectorAll(".rep-btn"), function (b) {
+        b.addEventListener("click", function () {
+          var juste = corriger(bloc, Number(b.getAttribute("data-i")), q.bonne, q.explication);
+          if (juste === null) return;
+          repondues++; if (juste) score++;
+          compteur.textContent = repondues + " / " + nb + " répondue" + (repondues > 1 ? "s" : "");
+          if (repondues === nb) finale(c, p, "qcm", score, nb);
+        });
+      });
+    });
+  }
+  function finale(c, p, cle, score, nb) {
+    marquerFait(c.id, cle, score);
+    var s = el("div", "score");
+    s.appendChild(el("div", "gros", "Score : " + score + " / " + nb));
+    s.appendChild(el("p", null, score === nb ? "Parfait, tu maîtrises cette partie !" : score >= nb * 0.6 ? "Bien joué ! Relis les explications des erreurs." : "À retravailler : relis le cours puis recommence."));
+    var r = el("button", "act-btn", "Recommencer"); r.type = "button";
+    r.addEventListener("click", function () { afficherChapitre(c.id, cle); window.scrollTo(0, 0); });
+    s.appendChild(r); p.appendChild(s);
+    var onglet = app.querySelector('.tab-btn[data-onglet="' + cle + '"]');
+    if (onglet && !onglet.querySelector(".ck")) onglet.appendChild(el("span", "ck", "✓"));
+    if (estValide(c.id)) { var num = app.querySelector(".chap-entete .num"); if (num && num.textContent.indexOf("validé") < 0) num.textContent += " · ✓ validé"; }
+    if (s.scrollIntoView) s.scrollIntoView({ behavior: "smooth", block: "center" });
+  }
+
+  /* ---------- 4. Vrai / Faux ---------- */
+  function panneauVf(c, p) {
+    var nb = c.vf.length, repondues = 0, score = 0;
+    var d = progression[c.id] && progression[c.id].vf;
+    if (d && d.fait) p.appendChild(el("div", "deja", "✓ Déjà fait · meilleur score : " + d.score + " / " + nb + ". Tu peux recommencer pour t’entraîner."));
+    var compteur = el("div", "compteur", "0 / " + nb + " répondue" + (nb > 1 ? "s" : "")); p.appendChild(compteur);
+    c.vf.forEach(function (q, i) {
+      var bloc = el("div", "q-block"); bloc.setAttribute("data-q", i);
+      bloc.appendChild(el("div", "q-num", "Affirmation " + (i + 1) + " / " + nb));
+      bloc.appendChild(el("p", "q-text", q.q));
+      var liste = el("div", "rep-list duo");
+      ["Vrai", "Faux"].forEach(function (o, j) {
+        var b = el("button", "rep-btn", "<span>" + o + "</span>"); b.type = "button"; b.setAttribute("data-i", j); liste.appendChild(b);
+      });
+      bloc.appendChild(liste); bloc.appendChild(el("div", "explic hidden")); p.appendChild(bloc);
+      var bon = q.bonne ? 0 : 1;   /* bouton 0 = Vrai, bouton 1 = Faux */
+      Array.prototype.forEach.call(bloc.querySelectorAll(".rep-btn"), function (b) {
+        b.addEventListener("click", function () {
+          var juste = corriger(bloc, Number(b.getAttribute("data-i")), bon, q.explication);
+          if (juste === null) return;
+          repondues++; if (juste) score++;
+          compteur.textContent = repondues + " / " + nb + " répondue" + (repondues > 1 ? "s" : "");
+          if (repondues === nb) finale(c, p, "vf", score, nb);
+        });
+      });
+    });
+  }
+
+  /* ---------- 5. Flashcards ---------- */
+  function panneauCartes(c, p) {
+    var nb = c.cartes.length, vues = {}, nbVues = 0;
+    if (estFait(c.id, "cartes")) p.appendChild(el("div", "deja", "✓ Déjà fait. Tu peux les revoir quand tu veux."));
+    var compteur = el("div", "compteur", "Touche une carte pour la retourner · 0 / " + nb + " vues"); p.appendChild(compteur);
+    var liste = el("div", "cartes-liste");
+    c.cartes.forEach(function (k, i) {
+      var b = el("button", "fc-card"); b.type = "button"; b.setAttribute("aria-pressed", "false");
+      b.innerHTML = '<span class="fc-inner"><span class="fc-face fc-front"><span class="i">Notion</span><span class="t"></span><span class="i">Touche pour voir la définition</span></span>' +
+        '<span class="fc-face fc-back"><span class="i">Définition</span><span class="d"></span></span></span>';
+      b.querySelector(".t").textContent = k.notion; b.querySelector(".d").textContent = k.def;
+      b.addEventListener("click", function () {
+        var retournee = b.classList.toggle("flip");
+        b.setAttribute("aria-pressed", retournee ? "true" : "false");
+        if (!vues[i]) {
+          vues[i] = true; nbVues++;
+          compteur.textContent = "Touche une carte pour la retourner · " + nbVues + " / " + nb + " vues";
+          if (nbVues === nb) {
+            marquerFait(c.id, "cartes", 0);
+            compteur.textContent = "✓ Toutes les cartes ont été vues";
+            var onglet = app.querySelector('.tab-btn[data-onglet="cartes"]');
+            if (onglet && !onglet.querySelector(".ck")) onglet.appendChild(el("span", "ck", "✓"));
+            if (estValide(c.id)) { var num = app.querySelector(".chap-entete .num"); if (num && num.textContent.indexOf("validé") < 0) num.textContent += " · ✓ validé"; }
+          }
+        }
+      });
+      liste.appendChild(b);
+    });
+    p.appendChild(liste);
+  }
+
+  /* ---------- Pied de page, service worker, démarrage ---------- */
+  document.getElementById("pied").textContent = "Révisions BAC · " + CFG.lycee + " · " + CFG.ville;
+  if ("serviceWorker" in navigator && /^https?:$/.test(location.protocol)) {
+    window.addEventListener("load", function () { navigator.serviceWorker.register("sw.js").catch(function () {}); });
+  }
+  window.__app = { route: route, aller: aller, progression: function () { return progression; } };
+  route();
+})();
+</script>
+</body>
+</html>
